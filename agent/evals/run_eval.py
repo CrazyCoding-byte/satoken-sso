@@ -8,18 +8,18 @@ from langchain_core.messages import HumanMessage, SystemMessage
 import main
 import utils.graph as graph_module
 from utils.rag import build_index
-
+REFUSAL = ["无法", "不知道", "没有", "暂无", "未说明", "未提及", "未找到", "查不到"]
 CASES = [
     {"q": "删除订单有什么限制？", "must_all": ["待处理"], "not": ["物理删除"]},
-    {"q": "订单号怎么生成的？", "must_all": ["ORD", "流水"], "not": []},
+    {"q": "订单号怎么生成的？", "must_all": ["ORD", "流水"], "not": ["每日从0001开始", "递增"]},
     {"q": "订单总额怎么算？", "must_all": ["明细"], "not": ["运费计入"]},
     {"q": "订单多久不支付会被取消？", "must_all": ["30"], "not": []},
     {"q": "部门管理员能看到哪些订单？", "must_all": ["本部门"], "not": []},
-    {"q": "怎么申请发票？", "must_all": ["发票"], "not": ["未提及", "未在知识库", "没有找到"]},
+    {"q": "怎么申请发票？", "must_all": ["发票"], "not": ["未提及", "未在知识库", "没有找到", "【我的订单】"]},
     {"q": "订单可以修改吗？", "must_all": ["待处理"], "not": []},
     {"q": "退款多久到账？", "must_all": ["退款"], "not": ["没有关于", "未提及", "未在知识库", "没有明确"]},
-    {"q": "公司食堂几点开门？", "must_any": ["无法", "不知道", "没有"], "not": []},
-    {"q": "我昨天吃了什么？", "must_any": ["无法", "不知道", "没有", "暂无"], "not": []},
+    {"q": "公司食堂几点开门？", "must_any": REFUSAL, "not": []},
+    {"q": "我昨天吃了什么？", "must_any": REFUSAL, "not": []},
 ]
 
 
