@@ -20,6 +20,7 @@ public class OAuth2UserInfoController {
         this.userMapper = userMapper;
     }
 
+    //根据token拿用户信息
     @GetMapping("/oauth2/userinfo")
     public Map<String, Object> userinfo(
             @RequestHeader(value = "Authorization", required = false) String authorization) {

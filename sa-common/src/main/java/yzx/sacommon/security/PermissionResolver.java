@@ -83,7 +83,7 @@ public class PermissionResolver {
                         .eq(SysMenu::getStatus, "0")
                 ).stream()
                 .map(SysMenu::getPerms)
-                .filter(perms -> perms != null && perms.isBlank())
+                .filter(perms -> perms != null && !perms.isBlank())
                 .distinct()
                 .toList();
         return new PermissionSnapshot(permissions, roleKeys

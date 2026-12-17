@@ -3,6 +3,7 @@
   <component name="Encoding">
     <file url="file://$PROJECT_DIR$/sa-auth/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/sa-common/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/sa-iot/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/sa-model/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/sa-user/src/main/java" charset="UTF-8" />
   </component>

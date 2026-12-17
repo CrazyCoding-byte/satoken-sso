@@ -7,7 +7,7 @@ from pydantic import Field
 from langgraph.types import interrupt
 from langgraph.config import get_store
 from utils.rag import search as rag_search
-
+from utils.permission import has_permissions
 ORDERS_API = "http://localhost:8083"
 AUTH_API = "http://localhost:8081"
 
@@ -50,6 +50,8 @@ async def query_knowledge(question: str) -> str:
 @tool
 async def delete_order(order_id: Annotated[int, Field(ge=1, description="要删除订单 ID")], ) -> str:
     """删除一条订单,写操作,执行前会暂停等待用户确认"""
+    if not has_permissions("biz:order:delete"):
+        return "操作失败:当前用户无权限删除订单(缺少权限 biz:order:delete)"
     decision = interrupt({"action": "delete_order", "order_id": order_id}, )
     if str(decision).strip().lower() != "approve":
         return "用户拒绝了删除操作,订单没有变化"

@@ -2,7 +2,9 @@ from langgraph.graph import END, MessagesState, StateGraph
 from langchain_core.messages import HumanMessage, SystemMessage, trim_messages
 from langchain_ollama import ChatOllama
 import aiosqlite
+# 短期记忆
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
+# 长期记忆
 from langgraph.store.sqlite.aio import AsyncSqliteStore
 from langgraph.prebuilt import ToolNode, tools_condition
 from utils.tools import TOOLS

@@ -5,7 +5,9 @@ import cn.dev33.satoken.oauth2.annotation.handler.SaCheckAccessTokenHandler;
 import cn.dev33.satoken.oauth2.annotation.handler.SaCheckClientIdSecretHandler;
 import cn.dev33.satoken.oauth2.annotation.handler.SaCheckClientTokenHandler;
 import cn.dev33.satoken.strategy.SaAnnotationStrategy;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.PostConstruct;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -40,5 +42,14 @@ public class SaTokenConfigure implements WebMvcConfigurer {
                         "/error",         // Spring Boot 错误转发，不排除会 401 死循环
                         "/oauth2/**"
                 );
+    }
+
+    /**
+     * 显式提供 ObjectMapper bean:sa-auth 用的是 spring-boot-starter-webmvc
+     * (Spring Boot 4 拆分后不含 Jackson 自动配置),不手动声明则注入失败。
+     */
+    @Bean
+    public ObjectMapper objectMapper() {
+        return new ObjectMapper();
     }
 }

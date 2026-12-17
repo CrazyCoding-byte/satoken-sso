@@ -9,6 +9,8 @@ import yzx.saauth.service.AuthService;
 import yzx.sacommon.Utils.Result;
 import yzx.sacommon.domain.dto.CurrentUser;
 
+import java.util.List;
+
 /**
  * @className: AuthController
  * @author: yzx
@@ -40,5 +42,10 @@ public class AuthController {
     @GetMapping("/info")
     public Result<CurrentUser> info() {
         return Result.success(authService.getCurrentUser());
+    }
+
+    @GetMapping("/permission")
+    public Result<List<String>> permission() {
+        return Result.success(StpUtil.getPermissionList());
     }
 }

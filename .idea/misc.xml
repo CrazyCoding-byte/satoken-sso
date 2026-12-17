@@ -11,6 +11,7 @@
         <option value="$PROJECT_DIR$/sa-user/pom.xml" />
         <option value="$PROJECT_DIR$/sa-model/pom.xml" />
         <option value="$PROJECT_DIR$/sa-common/pom.xml" />
+        <option value="$PROJECT_DIR$/sa-iot/pom.xml" />
       </list>
     </option>
   </component>

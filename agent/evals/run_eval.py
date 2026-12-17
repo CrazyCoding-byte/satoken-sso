@@ -4,8 +4,7 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from langchain_core.messages import HumanMessage, SystemMessage
-import main
+import core.agent as agent_service
 import utils.graph as graph_module
 from utils.rag import build_index
 REFUSAL = ["无法", "不知道", "没有", "暂无", "未说明", "未提及", "未找到", "查不到"]
@@ -38,17 +37,9 @@ def judge(reply: str, case: dict) -> tuple[bool, str]:
 
 
 async def ask(question: str) -> str:
-    out = await graph_module.graph.ainvoke(
-        {
-            "messages": [
-                SystemMessage(content=main.SYSTEM_PROMPT),
-                HumanMessage(content=question)
-            ]
-        },
-        {"configurable": {"thread_id": f"eval-{uuid.uuid4().hex[:8]}"}, "recursion_limit": 8},
-        version="v2",
-    )
-    return out.value["messages"][-1].text
+    # 走真实链路：run_turn 会带上系统提示词、grounding 校验和权限上下文
+    res = await agent_service.run_turn(question, f"eval-{uuid.uuid4().hex[:8]}", None)
+    return res.get("reply", "")
 
 
 async def run() -> None:
